@@ -1,0 +1,499 @@
+{
+ "meta": {
+  "name": "Javier López Dondarza",
+  "updated": "2026-11-27",
+  "links": {
+   "github": "https://github.com/dondarjl",
+   "linkedin": "https://linkedin.com/in/javier-l%C3%B3pez-dondarza-51b263386",
+   "email": "javierlopezdondarza1@gmail.com"
+  },
+  "cv": {
+   "en": "assets/cv/CV_EN.pdf",
+   "es": "assets/cv/CV_ES.pdf"
+  }
+ },
+ "places": [
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "coords": [
+    40.4,
+    -3.7
+   ]
+  },
+  {
+   "id": "lublin",
+   "name": "Lublin",
+   "coords": [
+    51.2,
+    22.6
+   ]
+  },
+  {
+   "id": "wellington",
+   "name": "Wellington",
+   "coords": [
+    -41.3,
+    174.8
+   ]
+  }
+ ],
+ "hero": {
+  "intro": [
+   {
+    "en": "Fourth-year Data Science and Engineering student at Universidad Carlos III de Madrid with hands-on experience in data analysis, predictive modeling and process automation, gained through internships in streaming analytics (TVUP) and corporate finance (NTT DATA New Zealand). Interested in applying data science and AI to real-world business problems in analytics and AI-driven environments.",
+    "es": "Estudiante de cuarto curso de Ciencia e Ingeniería de Datos en la Universidad Carlos III de Madrid, con experiencia práctica en análisis de datos, modelado predictivo y automatización de procesos, adquirida en prácticas de analítica de streaming (TVUP) y finanzas corporativas (NTT DATA Nueva Zelanda). Me interesa aplicar la ciencia de datos y la IA a problemas empresariales reales, en entornos de analítica y orientados a IA."
+   },
+   {
+    "en": "International academic exposure through exchanges in Lublin (Erasmus+) and Wellington, adapting to different educational systems.",
+    "es": "Experiencia académica internacional a través de intercambios en Lublin (Erasmus+) y Wellington, adaptándome a distintos sistemas educativos."
+   }
+  ]
+ },
+ "experience": [
+  {
+   "id": "satec",
+   "org": "SATEC",
+   "placeId": "madrid",
+   "role": {
+    "en": "AI Intern",
+    "es": "Becario de IA"
+   },
+   "start": "2026-11",
+   "kind": "professional"
+  },
+  {
+   "id": "ntt-data",
+   "org": "NTT DATA New Zealand",
+   "placeId": "wellington",
+   "role": {
+    "en": "AI and Data Intern",
+    "es": "Becario de IA y Datos"
+   },
+   "start": "2026-09",
+   "end": "2026-11",
+   "kind": "professional",
+   "summary": {
+    "en": "Finance team. Replaced manual monthly Excel reporting with Python pipelines over SAP and Salesforce data.",
+    "es": "Equipo de Finanzas. Sustituí el reporting mensual manual en Excel por pipelines en Python sobre datos de SAP y Salesforce."
+   },
+   "highlights": [
+    {
+     "en": "Pipeline feeding the Summary and Deal Summary sheets of the Product (Tech) forecast.",
+     "es": "Pipeline que alimenta las hojas Summary y Deal Summary del forecast de Producto (Tech)."
+    },
+    {
+     "en": "Local Flask apps so non-technical colleagues can run the automations, adapted to IT constraints.",
+     "es": "Apps locales en Flask para que compañeros sin perfil técnico ejecuten las automatizaciones, adaptadas a las restricciones de TI."
+    },
+    {
+     "en": "Automated the monthly P&L reconciliation for VBR (Vendor Branded Resale) and documented the business logic.",
+     "es": "Automaticé la conciliación mensual del P&L de VBR (Vendor Branded Resale) y documenté la lógica de negocio."
+    }
+   ],
+   "tech": [
+    "Python",
+    "Flask",
+    "SAP",
+    "Salesforce"
+   ]
+  },
+  {
+   "id": "tvup",
+   "org": "TVUP Streaming Media",
+   "placeId": "madrid",
+   "role": {
+    "en": "Data Analyst Intern",
+    "es": "Analista de Datos"
+   },
+   "start": "2025-06",
+   "end": "2025-10",
+   "kind": "professional",
+   "summary": {
+    "en": "Built ETL pipelines, predictive churn models and cohort analysis for multidisciplinary teams.",
+    "es": "Desarrollé pipelines ETL, modelos predictivos de churn y análisis por cohortes para equipos multidisciplinares."
+   }
+  },
+  {
+   "id": "hunter",
+   "org": "The Hunter Lounge",
+   "placeId": "wellington",
+   "role": {
+    "en": "Waiter",
+    "es": "Camarero"
+   },
+   "kind": "non-professional",
+   "summary": {
+    "en": "Formal and informal events with very different audiences, while on exchange.",
+    "es": "Eventos formales e informales con públicos muy distintos, durante el intercambio."
+   }
+  }
+ ],
+ "projects": [
+  {
+   "id": "chimp-reid",
+   "tier": "featured",
+   "placeId": "wellington",
+   "title": {
+    "en": "Chimpanzee re-identification",
+    "es": "Re-identificación de chimpancés"
+   },
+   "hook": {
+    "en": "Research with Wellington Zoo on automated welfare monitoring. Along the way I found and documented four silent evaluation defects.",
+    "es": "Investigación con el Zoo de Wellington para monitorizar el bienestar animal. Por el camino encontré y documenté cuatro defectos silenciosos de evaluación."
+   },
+   "approach": {
+    "en": "Closed-set re-identification pipeline using MegaDescriptor without fine-tuning, compared with a ResNet-50 baseline.",
+    "es": "Pipeline de re-identificación de conjunto cerrado con MegaDescriptor sin fine-tuning, comparado con un ResNet-50."
+   },
+   "result": {
+    "en": "Top-1 accuracy of 99.76% (CZoo) and 97.95% (CTai), 42 to 46 points above the baseline.",
+    "es": "Precisión top-1 de 99.76% (CZoo) y 97.95% (CTai), 42 a 46 puntos por encima del baseline."
+   },
+   "caveat": {
+    "en": "Closed-set protocol: every individual is known in advance, so these numbers do not cover unseen animals.",
+    "es": "Protocolo de conjunto cerrado: todos los individuos se conocen de antemano, así que estas cifras no cubren animales nuevos."
+   },
+   "links": [
+    {
+     "label": {
+      "en": "Repository",
+      "es": "Repositorio"
+     },
+     "url": "https://github.com/dondarjl/chimp-reid-vuw"
+    }
+   ],
+   "tech": [
+    "Python",
+    "PyTorch",
+    "MegaDescriptor",
+    "scikit-learn"
+   ]
+  },
+  {
+   "id": "conecta",
+   "tier": "featured",
+   "placeId": "wellington",
+   "title": {
+    "en": "Conecta",
+    "es": "Conecta"
+   },
+   "hook": {
+    "en": "Startup project (VEC Auaha) connecting students new to Wellington with locals by interests, not nationality. Second place at the Innovation Showcase.",
+    "es": "Proyecto de startup (VEC Auaha) que conecta a estudiantes recién llegados a Wellington con locales por intereses, no por nacionalidad. Segundo puesto en el Innovation Showcase."
+   },
+   "approach": {
+    "en": "Research study comparing embedding-only, structured and fusion matching with Sentence-BERT.",
+    "es": "Estudio que compara matching por embeddings, por features estructuradas y por fusión con Sentence-BERT."
+   },
+   "caveat": {
+    "en": "The study uses the Speed Dating dataset as a proxy, not real Conecta users.",
+    "es": "El estudio usa el dataset Speed Dating como proxy, no usuarios reales de Conecta."
+   },
+   "links": [
+    {
+     "label": {
+      "en": "Repository",
+      "es": "Repositorio"
+     },
+     "url": "https://github.com/dondarjl/Conecta"
+    }
+   ],
+   "tech": [
+    "Python",
+    "Sentence-BERT",
+    "HTML",
+    "Supabase"
+   ]
+  },
+  {
+   "id": "hotel-nlp",
+   "tier": "more",
+   "title": {
+    "en": "Hotel Review NLP",
+    "es": "Hotel Review NLP"
+   },
+   "hook": {
+    "en": "Compared TF-IDF, Word2Vec, LDA and BERT to predict hotel ratings on a custom 10k-review dataset. Best model: BERT (R² 0.726, RMSE 0.786).",
+    "es": "Comparación de TF-IDF, Word2Vec, LDA y BERT para predecir valoraciones de hoteles sobre un dataset propio de 10k reseñas. Mejor modelo: BERT (R² 0.726, RMSE 0.786)."
+   },
+   "links": [
+    {
+     "label": {
+      "en": "Repository",
+      "es": "Repositorio"
+     },
+     "url": "https://github.com/dondarjl/Hotel-Review-NLP"
+    }
+   ],
+   "tech": [
+    "Python",
+    "PyTorch",
+    "Transformers"
+   ]
+  },
+  {
+   "id": "cbm",
+   "tier": "more",
+   "title": {
+    "en": "Concept Bottleneck Models on Fashion-MNIST",
+    "es": "Concept Bottleneck Models en Fashion-MNIST"
+   },
+   "hook": {
+    "en": "A pure CBM gives up 7.7 points of accuracy for full interpretability; a hybrid with side-channel dropout (p = 0.5) slightly exceeds the baseline.",
+    "es": "Un CBM puro pierde 7.7 puntos de precisión a cambio de interpretabilidad total; un híbrido con dropout en el canal lateral (p = 0.5) supera ligeramente al baseline."
+   },
+   "links": [
+    {
+     "label": {
+      "en": "Repository",
+      "es": "Repositorio"
+     },
+     "url": "https://github.com/dondarjl/Neural-Networks-I"
+    }
+   ],
+   "tech": [
+    "Python",
+    "PyTorch",
+    "FGSM",
+    "PGD"
+   ]
+  },
+  {
+   "id": "tabi",
+   "tier": "more",
+   "title": {
+    "en": "Tabi",
+    "es": "Tabi"
+   },
+   "hook": {
+    "en": "Android travel app where users share trip reports with real cost breakdowns, built twice with different stacks.",
+    "es": "App de viajes para Android donde los usuarios comparten informes con costes reales, desarrollada dos veces con stacks distintos."
+   },
+   "links": [
+    {
+     "label": {
+      "en": "Repository",
+      "es": "Repositorio"
+     },
+     "url": "https://github.com/dondarjl/Tabi-TravelApp"
+    }
+   ],
+   "tech": [
+    "Kotlin",
+    "Firebase",
+    "Supabase"
+   ]
+  }
+ ],
+ "education": [
+  {
+   "id": "uc3m",
+   "institution": "Universidad Carlos III de Madrid",
+   "placeId": "madrid",
+   "programme": {
+    "en": "B.Sc. Data Science and Engineering",
+    "es": "Grado en Ciencia e Ingeniería de Datos"
+   },
+   "gpa": {
+    "value": 7.46,
+    "scale": 10,
+    "show": true
+   }
+  },
+  {
+   "id": "lublin",
+   "institution": "Lublin University of Technology",
+   "placeId": "lublin",
+   "programme": {
+    "en": "Erasmus+, Computer Science",
+    "es": "Erasmus+, Computer Science"
+   },
+   "gpa": {
+    "value": 9.23,
+    "scale": 10,
+    "show": true
+   }
+  },
+  {
+   "id": "vuw",
+   "institution": "Victoria University of Wellington",
+   "placeId": "wellington",
+   "programme": {
+    "en": "Exchange, Data Science",
+    "es": "Intercambio, Data Science"
+   }
+  }
+ ],
+ "journey": [
+  {
+   "place": "madrid",
+   "ref": "uc3m"
+  },
+  {
+   "place": "lublin",
+   "ref": "lublin"
+  },
+  {
+   "place": "wellington",
+   "ref": "vuw"
+  },
+  {
+   "place": "madrid",
+   "ref": "satec"
+  }
+ ],
+ "languages": [
+  {
+   "name": {
+    "en": "English",
+    "es": "Inglés"
+   },
+   "level": "C1"
+  },
+  {
+   "name": {
+    "en": "French",
+    "es": "Francés"
+   },
+   "level": "B1"
+  },
+  {
+   "name": {
+    "en": "German",
+    "es": "Alemán"
+   },
+   "level": "A1"
+  }
+ ],
+ "skills": [
+  {
+   "group": {
+    "en": "Languages",
+    "es": "Lenguajes"
+   },
+   "items": [
+    "Python",
+    "R",
+    "SQL",
+    "C++",
+    "Kotlin"
+   ]
+  },
+  {
+   "group": {
+    "en": "ML and AI",
+    "es": "ML e IA"
+   },
+   "items": [
+    "PyTorch",
+    "scikit-learn",
+    "Pandas",
+    "NumPy"
+   ]
+  },
+  {
+   "group": {
+    "en": "Backend and databases",
+    "es": "Backend y bases de datos"
+   },
+   "items": [
+    "Flask",
+    "PostgreSQL",
+    "MySQL",
+    "Supabase",
+    "Firebase"
+   ]
+  },
+  {
+   "group": {
+    "en": "Cloud and tools",
+    "es": "Cloud y herramientas"
+   },
+   "items": [
+    "GCP",
+    "AWS",
+    "Git",
+    "Jupyter"
+   ]
+  }
+ ],
+ "ui": {
+  "nav.experience": {
+   "en": "Experience",
+   "es": "Experiencia"
+  },
+  "nav.projects": {
+   "en": "Projects",
+   "es": "Proyectos"
+  },
+  "nav.journey": {
+   "en": "Journey",
+   "es": "Trayectoria"
+  },
+  "nav.skills": {
+   "en": "Skills",
+   "es": "Skills"
+  },
+  "nav.contact": {
+   "en": "Contact",
+   "es": "Contacto"
+  },
+  "downloadCv": {
+   "en": "Download CV",
+   "es": "Descargar CV"
+  },
+  "details": {
+   "en": "Show details",
+   "es": "Ver detalles"
+  },
+  "more": {
+   "en": "More projects",
+   "es": "Más proyectos"
+  },
+  "nonPro": {
+   "en": "Beyond tech",
+   "es": "Más allá de lo técnico"
+  },
+  "approach": {
+   "en": "Approach",
+   "es": "Enfoque"
+  },
+  "result": {
+   "en": "Result",
+   "es": "Resultado"
+  },
+  "caveat": {
+   "en": "Limits",
+   "es": "Límites"
+  },
+  "from": {
+   "en": "From",
+   "es": "Desde"
+  },
+  "duringExchange": {
+   "en": "During my exchange",
+   "es": "Durante el intercambio"
+  },
+  "gpaNote": {
+   "en": "Grades on the Spanish scale, out of 10.",
+   "es": "Notas en escala española, sobre 10."
+  },
+  "languages": {
+   "en": "Languages",
+   "es": "Idiomas"
+  },
+  "contactLead": {
+   "en": "Open to talking about data, AI and applied research.",
+   "es": "Disponible para hablar de datos, IA e investigación aplicada."
+  },
+  "updated": {
+   "en": "Last updated",
+   "es": "Última actualización"
+  },
+  "mapLabel": {
+   "en": "Route: Madrid, Lublin, Wellington, Madrid",
+   "es": "Ruta: Madrid, Lublin, Wellington, Madrid"
+  }
+ }
+}

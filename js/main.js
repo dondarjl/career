@@ -1,0 +1,107 @@
+(() => {
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D, lang = 'en';
+const t = v => v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] ?? v.en ?? '') : (v ?? '');
+const ui = k => esc(t(D.ui[k]));
+const tx = v => esc(t(v));
+const coords = ([a, o]) => `${Math.abs(a).toFixed(1)}°${a >= 0 ? 'N' : 'S'} ${Math.abs(o).toFixed(1)}°${o >= 0 ? 'E' : 'W'}`;
+const where = id => { const p = D.places.find(x => x.id === id); return p ? `<span class="coord">${esc(p.name)} ${coords(p.coords)}</span>` : ''; };
+const date = s => new Date(s + '-01T00:00:00Z').toLocaleDateString(lang, {month: 'short', year: 'numeric', timeZone: 'UTC'});
+const period = e => !e.start ? ui('duringExchange') : e.end ? `${date(e.start)} – ${date(e.end)}` : `${ui('from')} ${date(e.start)}`;
+const tags = a => a ? `<ul class="tags">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+const links = a => a ? `<ul class="links">${a.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${tx(l.label)}</a></li>`).join('')}</ul>` : '';
+const sec = (id, body) => `<section id="${id}"><h2>${ui('nav.' + id)}</h2>${body}</section>`;
+
+const hero = () => `<section id="hero"><h1>${esc(D.meta.name)}</h1>${D.hero.intro.map(p => `<p class="lead">${tx(p)}</p>`).join('')}
+<p class="actions"><a class="btn primary" href="${esc(D.meta.cv[lang])}" download>${ui('downloadCv')}</a><a class="btn" href="#contact">${ui('nav.contact')}</a></p></section>`;
+
+const exp = e => `<article class="card" data-place="${e.placeId}"><h3>${tx(e.role)} <span class="at">${esc(e.org)}</span></h3><p class="meta"><span>${period(e)}</span>${where(e.placeId)}</p>
+${e.summary ? `<p>${tx(e.summary)}</p>` : ''}${e.highlights ? `<details><summary>${ui('details')}</summary><ul>${e.highlights.map(h => `<li>${tx(h)}</li>`).join('')}</ul></details>` : ''}${tags(e.tech)}</article>`;
+const experience = () => sec('experience', D.experience.filter(e => e.kind !== 'non-professional').map(exp).join('') + `<h4>${ui('nonPro')}</h4>` + D.experience.filter(e => e.kind === 'non-professional').map(exp).join(''));
+
+const feat = p => `<article class="card feat" data-place="${p.placeId}"><h3>${tx(p.title)}</h3><p class="meta">${where(p.placeId)}</p><p class="hook">${tx(p.hook)}</p>
+<details><summary>${ui('details')}</summary><dl>${['approach', 'result', 'caveat'].map(k => p[k] ? `<dt>${ui(k)}</dt><dd>${tx(p[k])}</dd>` : '').join('')}</dl></details>${tags(p.tech)}${links(p.links)}</article>`;
+const more = p => `<article class="card"><h3>${tx(p.title)}</h3><p>${tx(p.hook)}</p>${tags(p.tech)}${links(p.links)}</article>`;
+const projects = () => sec('projects', D.projects.filter(p => p.tier === 'featured').map(feat).join('') + `<h4>${ui('more')}</h4>` + D.projects.filter(p => p.tier !== 'featured').map(more).join(''));
+
+const LBL = {madrid: [-14, 34, 'end'], lublin: [14, -14, 'start'], wellington: [-16, -16, 'end']};
+const mapSvg = () => {
+  const P = id => { const c = D.places.find(p => p.id === id).coords; return [(c[1] + 180) / 360 * 800, (90 - c[0]) / 180 * 400]; };
+  const pts = D.journey.map(n => P(n.place));
+  const legs = pts.slice(1).map((b, i) => { const a = pts[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]); return `Q${(a[0] + b[0]) / 2},${(a[1] + b[1]) / 2 - d * .28} ${b}`; });
+  const all = `M${pts[0]} ${legs.join(' ')}`;
+  let g = '';
+  for (let o = -180; o <= 180; o += 30) g += `<line x1="${(o + 180) / 360 * 800}" y1="0" x2="${(o + 180) / 360 * 800}" y2="400"/>`;
+  for (let a = -60; a <= 60; a += 30) g += `<line x1="0" y1="${(90 - a) / 180 * 400}" x2="800" y2="${(90 - a) / 180 * 400}"/>`;
+  const nodes = [...new Set(D.journey.map(n => n.place))].map(id => { const [x, y] = P(id), L = LBL[id] || [14, -14, 'start']; return `<circle class="nd" cx="${x}" cy="${y}" r="9"/><text x="${x + L[0]}" y="${y + L[1]}" text-anchor="${L[2]}">${esc(D.places.find(p => p.id === id).name)}</text>`; }).join('');
+  const lg = pts.slice(1).map((b, i) => `<path d="M${pts[i]} ${legs[i]}"/>`).join('');
+  return `<figure class="map"><svg viewBox="0 0 800 400" role="img" aria-label="${ui('mapLabel')}"><path class="land" d="${window.LAND || ''}"/><g class="grid">${g}</g><g class="lgs" visibility="hidden">${lg}</g><path class="guide" d="${all}"/><path id="rp" d="${all}"/>${nodes}<circle id="mk" r="11" cx="${pts[0][0]}" cy="${pts[0][1]}"/></svg></figure>`;
+};
+const hud = id => { const p = D.places.find(x => x.id === id); if (p) $('#hud').innerHTML = `<span class="dot"></span>${esc(p.name)} <span class="coord">${coords(p.coords)}</span>`; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let io;
+const watch = () => {
+  io?.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && hud(e.target.dataset.place)), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('[data-place]').forEach(el => io.observe(el));
+};
+const initMap = () => {
+  window.ScrollTrigger?.getAll().forEach(k => k.kill());
+  const svg = $('#journey .map svg'); if (!svg) return;
+  const path = svg.querySelector('#rp'), mk = svg.querySelector('#mk'), lis = [...document.querySelectorAll('#journey .route li')];
+  const len = path.getTotalLength(), ls = [...svg.querySelectorAll('.lgs path')].map(p => p.getTotalLength());
+  const tot = ls.reduce((a, b) => a + b, 0);
+  const cum = ls.reduce((a, l) => [...a, a[a.length - 1] + l / tot], [0]);
+  path.style.strokeDasharray = len;
+  const set = p => {
+    path.style.strokeDashoffset = len * (1 - p);
+    const pt = path.getPointAtLength(len * p); mk.setAttribute('cx', pt.x); mk.setAttribute('cy', pt.y);
+    lis.forEach((li, i) => li.classList.toggle('on', p >= cum[i] - .001));
+    hud(D.journey[cum.map(c => p >= c - .001).lastIndexOf(true)].place);
+  };
+  if (reduce || !window.ScrollTrigger) return set(1);
+  gsap.registerPlugin(ScrollTrigger);
+  set(0);
+  if (matchMedia('(min-width: 900px)').matches) ScrollTrigger.create({trigger: '#journey .jwrap', start: 'top 55%', end: 'bottom 70%', onUpdate: s => set(s.progress)});
+  else { const o = {p: 0}; gsap.to(o, {p: 1, duration: 2.4, ease: 'power1.inOut', onUpdate: () => set(o.p), scrollTrigger: {trigger: '#journey .map', start: 'top 80%', once: true}}); }
+};
+const journey = () => sec('journey', `<div class="jwrap">${mapSvg()}<ol class="route">${D.journey.map(n => {
+  const r = [...D.education, ...D.experience].find(x => x.id === n.ref);
+  return `<li>${where(n.place)}<strong>${tx(r.programme || r.role)}</strong>${esc(r.institution || r.org)}${r.gpa?.show ? `<em class="gpa">${r.gpa.value}/${r.gpa.scale}</em>` : ''}</li>`;
+}).join('')}</ol></div><p class="note">${ui('gpaNote')}</p>
+<h4>${ui('languages')}</h4><ul class="tags">${D.languages.map(l => `<li>${tx(l.name)} ${esc(l.level)}</li>`).join('')}</ul>`);
+
+const skills = () => sec('skills', `<div class="skills">${D.skills.map(g => `<div class="card"><h3>${tx(g.group)}</h3>${tags(g.items)}</div>`).join('')}</div>`);
+const contact = () => sec('contact', `<p>${ui('contactLead')}</p><p class="actions"><a class="btn primary" href="mailto:${esc(D.meta.links.email)}">${esc(D.meta.links.email)}</a><a class="btn" href="${esc(D.meta.links.linkedin)}" rel="noopener">LinkedIn</a><a class="btn" href="${esc(D.meta.links.github)}" rel="noopener">GitHub</a></p>`);
+
+let so, ro, first = true;
+const spy = () => {
+  so?.disconnect();
+  so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin: '-40% 0px -55% 0px'});
+  document.querySelectorAll('main section').forEach(s => so.observe(s));
+};
+const reveal = () => {
+  if (reduce) return;
+  ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('.card').forEach((c, i) => { c.classList.add('rv'); c.style.transitionDelay = (i % 3) * 70 + 'ms'; ro.observe(c); });
+};
+const render = () => {
+  document.documentElement.lang = lang;
+  $('#nav').innerHTML = ['experience', 'projects', 'journey', 'skills', 'contact'].map(k => `<a href="#${k}">${ui('nav.' + k)}</a>`).join('');
+  $('#cv').href = D.meta.cv[lang];
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $('#app').innerHTML = [hero(), experience(), projects(), journey(), skills(), contact()].join('');
+  initMap(); watch(); spy(); if (first) reveal(); first = false; hud(D.experience[0].placeId);
+  $('#foot').textContent = `${t(D.ui.updated)}: ${D.meta.updated}`;
+};
+const pick = () => {
+  let s; try { s = localStorage.getItem('lang'); } catch {}
+  return [new URLSearchParams(location.search).get('lang'), s, (navigator.language || '').slice(0, 2)].find(x => x === 'en' || x === 'es') || 'en';
+};
+fetch('data/content.json').then(r => r.json()).then(d => {
+  D = d; lang = pick(); render();
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch {} render(); });
+  if (location.hash) $(location.hash)?.scrollIntoView();
+}).catch(() => { $('#app').innerHTML = '<p class="err">Content could not be loaded. If you opened index.html directly, serve the folder with: python -m http.server</p>'; });
+})();
