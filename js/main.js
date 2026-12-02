@@ -16,8 +16,9 @@ const sec = (id, body) => `<section id="${id}"><h2>${ui('nav.' + id)}</h2>${body
 const hero = () => `<section id="hero"><h1>${esc(D.meta.name)}</h1>${D.hero.intro.map(p => `<p class="lead">${tx(p)}</p>`).join('')}
 <p class="actions"><a class="btn primary" href="${esc(D.meta.cv[lang])}" download>${ui('downloadCv')}</a><a class="btn" href="mailto:${esc(D.meta.links.email)}">Email</a><a class="btn" href="${esc(D.meta.links.linkedin)}" rel="noopener">LinkedIn</a><a class="btn" href="${esc(D.meta.links.github)}" rel="noopener">GitHub</a></p></section>`;
 
+const shots = g => `<div class="shots">${g.map(i => `<figure><a href="${esc(i.src)}" target="_blank" rel="noopener"><img src="${esc(i.src)}" alt="${tx(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy"></a><figcaption>${tx(i.caption)}</figcaption></figure>`).join('')}</div>`;
 const exp = e => `<article class="card" data-place="${e.placeId}"><h3>${tx(e.role)} <span class="at">${esc(e.org)}</span></h3><p class="meta"><span>${period(e)}</span>${where(e.placeId)}</p>
-${e.summary ? `<p>${tx(e.summary)}</p>` : ''}${e.highlights ? `<details><summary>${ui('details')}</summary><ul>${e.highlights.map(h => `<li>${tx(h)}</li>`).join('')}</ul></details>` : ''}${tags(e.tech)}</article>`;
+${e.summary ? `<p>${tx(e.summary)}</p>` : ''}${e.highlights ? `<details><summary>${ui('details')}</summary><ul>${e.highlights.map(h => `<li>${tx(h)}</li>`).join('')}</ul></details>` : ''}${e.gallery ? shots(e.gallery) : ''}${tags(e.tech)}</article>`;
 const experience = () => sec('experience', D.experience.filter(e => e.kind !== 'non-professional').map(exp).join('') + `<h4>${ui('nonPro')}</h4>` + D.experience.filter(e => e.kind === 'non-professional').map(exp).join(''));
 
 const feat = p => `<article class="card feat" data-place="${p.placeId}"><h3>${tx(p.title)}</h3><p class="meta">${where(p.placeId)}</p><p class="hook">${tx(p.hook)}</p>
