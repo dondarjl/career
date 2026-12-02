@@ -14,7 +14,7 @@ const links = a => a ? `<ul class="links">${a.map(l => `<li><a href="${esc(l.url
 const sec = (id, body) => `<section id="${id}"><h2>${ui('nav.' + id)}</h2>${body}</section>`;
 
 const hero = () => `<section id="hero"><h1>${esc(D.meta.name)}</h1>${D.hero.intro.map(p => `<p class="lead">${tx(p)}</p>`).join('')}
-<p class="actions"><a class="btn primary" href="${esc(D.meta.cv[lang])}" download>${ui('downloadCv')}</a><a class="btn" href="#contact">${ui('nav.contact')}</a></p></section>`;
+<p class="actions"><a class="btn primary" href="${esc(D.meta.cv[lang])}" download>${ui('downloadCv')}</a><a class="btn" href="mailto:${esc(D.meta.links.email)}">Email</a><a class="btn" href="${esc(D.meta.links.linkedin)}" rel="noopener">LinkedIn</a><a class="btn" href="${esc(D.meta.links.github)}" rel="noopener">GitHub</a></p></section>`;
 
 const exp = e => `<article class="card" data-place="${e.placeId}"><h3>${tx(e.role)} <span class="at">${esc(e.org)}</span></h3><p class="meta"><span>${period(e)}</span>${where(e.placeId)}</p>
 ${e.summary ? `<p>${tx(e.summary)}</p>` : ''}${e.highlights ? `<details><summary>${ui('details')}</summary><ul>${e.highlights.map(h => `<li>${tx(h)}</li>`).join('')}</ul></details>` : ''}${tags(e.tech)}</article>`;
@@ -75,7 +75,7 @@ const journey = () => sec('journey', `<div class="jwrap">${mapSvg()}<ol class="r
 const skills = () => sec('skills', `<div class="skills">${D.skills.map(g => `<div class="card"><h3>${tx(g.group)}</h3>${tags(g.items)}</div>`).join('')}</div>`);
 const contact = () => sec('contact', `<p>${ui('contactLead')}</p><p class="actions"><a class="btn primary" href="mailto:${esc(D.meta.links.email)}">${esc(D.meta.links.email)}</a><a class="btn" href="${esc(D.meta.links.linkedin)}" rel="noopener">LinkedIn</a><a class="btn" href="${esc(D.meta.links.github)}" rel="noopener">GitHub</a></p>`);
 
-let so, ro, first = true;
+let so, ro, first = true, stopField = () => {};
 const spy = () => {
   so?.disconnect();
   so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin: '-40% 0px -55% 0px'});
@@ -92,6 +92,8 @@ const render = () => {
   $('#cv').href = D.meta.cv[lang];
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   $('#app').innerHTML = [hero(), experience(), projects(), journey(), skills(), contact()].join('');
+  $('.br').textContent = t(D.meta.role); document.title = t(D.meta.title); $('meta[name=description]').content = t(D.meta.description);
+  stopField(); stopField = window.initField && !reduce && innerWidth >= 700 ? window.initField($('#hero')) : () => {};
   initMap(); watch(); spy(); if (first) reveal(); first = false; hud(D.experience[0].placeId);
   $('#foot').textContent = `${t(D.ui.updated)}: ${D.meta.updated}`;
 };

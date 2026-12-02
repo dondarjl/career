@@ -10,6 +10,18 @@
   "cv": {
    "en": "assets/cv/CV_EN.pdf",
    "es": "assets/cv/CV_ES.pdf"
+  },
+  "role": {
+   "en": "Data and AI",
+   "es": "Datos e IA"
+  },
+  "title": {
+   "en": "Javier López Dondarza, Data and AI",
+   "es": "Javier López Dondarza, Datos e IA"
+  },
+  "description": {
+   "en": "Data Science and Engineering student. AI Intern at SATEC, previously NTT DATA New Zealand. Portfolio and CV.",
+   "es": "Estudiante de Ciencia e Ingeniería de Datos. Becario de IA en SATEC, antes en NTT DATA Nueva Zelanda. Portfolio y CV."
   }
  },
  "places": [
