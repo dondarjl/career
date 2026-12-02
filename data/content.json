@@ -119,8 +119,8 @@
       "es": "Pantalla de la app web para subir los dos Excel mensuales y ejecutar el proceso"
      },
      "caption": {
-      "en": "Before: upload the two monthly Excel exports, unmodified, and press Run.",
-      "es": "Antes: subir los dos Excel mensuales tal como se exportan y pulsar Run."
+      "en": "Illustrative screen, anonymized. Before: upload the two monthly Excel exports and press Run.",
+      "es": "Pantalla ilustrativa, anonimizada. Antes: subir los dos Excel mensuales y pulsar Run."
      }
     },
     {
@@ -132,8 +132,8 @@
       "es": "Pantalla de resultado con el resumen de comprobaciones y los botones de descarga del Excel completo, el CSV de datos maestros y el informe mensual en PPTX"
      },
      "caption": {
-      "en": "After: validation checks (passed, warnings, blocking) and downloads of the full Excel, master data CSV and monthly PPTX report.",
-      "es": "Después: comprobaciones de validación (superadas, avisos, bloqueantes) y descarga del Excel completo, el CSV de datos maestros y el informe mensual en PPTX."
+      "en": "Illustrative screen, anonymized. After: validation summary and downloads of the full Excel, master data CSV and monthly PPTX report.",
+      "es": "Pantalla ilustrativa, anonimizada. Después: resumen de validación y descarga del Excel completo, el CSV de datos maestros y el informe mensual en PPTX."
      }
     }
    ]
