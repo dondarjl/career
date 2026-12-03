@@ -3,7 +3,7 @@ window.initField = host => {
     const c = document.createElement('canvas');
     c.className = 'field'; c.setAttribute('aria-hidden', 'true'); host.prepend(c);
     const ctx = c.getContext('2d'); if (!ctx) return () => {};
-    const acc = (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#f2b04c').trim();
+    const cs = getComputedStyle(document.documentElement), acc = cs.getPropertyValue('--accent').trim() || '#f2b04c', mut = cs.getPropertyValue('--muted').trim() || '#9aa9bf';
     let W = 0, H = 0, pts = [], mx = -999, my = -999, raf = 0;
     const seed = () => {
       pts = [];
@@ -27,7 +27,7 @@ window.initField = host => {
       pts.forEach(p => {
         const on = p.g === ag;
         if (on) { const q = cen[p.g]; ctx.globalAlpha = .35; ctx.strokeStyle = acc; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x / q.n, q.y / q.n); ctx.stroke(); }
-        ctx.globalAlpha = on ? 1 : .35; ctx.fillStyle = on ? acc : '#9aa9bf';
+        ctx.globalAlpha = on ? 1 : .35; ctx.fillStyle = on ? acc : mut;
         ctx.beginPath(); ctx.arc(p.x, p.y, on ? 3 : 2.2, 0, 6.283); ctx.fill();
       });
       ctx.globalAlpha = 1;
@@ -41,4 +41,4 @@ window.initField = host => {
     host.addEventListener('pointermove', mv); host.addEventListener('pointerleave', lv);
     return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); host.removeEventListener('pointermove', mv); host.removeEventListener('pointerleave', lv); c.remove(); };
   } catch (e) { return () => {}; }
-};  
+};

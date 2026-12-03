@@ -19,12 +19,12 @@ const hero = () => `<section id="hero"><h1>${esc(D.meta.name)}</h1>${D.hero.intr
 const shots = g => `<div class="shots">${g.map(i => `<figure><a href="${esc(i.src)}" target="_blank" rel="noopener"><img src="${esc(i.src)}" alt="${tx(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy"></a><figcaption>${tx(i.caption)}</figcaption></figure>`).join('')}</div>`;
 const exp = e => `<article class="card" data-place="${e.placeId}"><h3>${tx(e.role)} <span class="at">${esc(e.org)}</span></h3><p class="meta"><span>${period(e)}</span>${where(e.placeId)}</p>
 ${e.summary ? `<p>${tx(e.summary)}</p>` : ''}${e.highlights ? `<details><summary>${ui('details')}</summary><ul>${e.highlights.map(h => `<li>${tx(h)}</li>`).join('')}</ul></details>` : ''}${e.gallery ? shots(e.gallery) : ''}${tags(e.tech)}</article>`;
-const experience = () => sec('experience', D.experience.filter(e => e.kind !== 'non-professional').map(exp).join('') + `<h4>${ui('nonPro')}</h4>` + D.experience.filter(e => e.kind === 'non-professional').map(exp).join(''));
+const experience = () => sec('experience', D.experience.filter(e => e.kind !== 'non-professional').map(exp).join('') + `<h3 class="sh">${ui('nonPro')}</h3>` + D.experience.filter(e => e.kind === 'non-professional').map(exp).join(''));
 
 const feat = p => `<article class="card feat" data-place="${p.placeId}"><h3>${tx(p.title)}</h3><p class="meta">${where(p.placeId)}</p><p class="hook">${tx(p.hook)}</p>
 <details><summary>${ui('details')}</summary><dl>${['approach', 'result', 'caveat'].map(k => p[k] ? `<dt>${ui(k)}</dt><dd>${tx(p[k])}</dd>` : '').join('')}</dl></details>${tags(p.tech)}${links(p.links)}</article>`;
 const more = p => `<article class="card"><h3>${tx(p.title)}</h3><p>${tx(p.hook)}</p>${tags(p.tech)}${links(p.links)}</article>`;
-const projects = () => sec('projects', D.projects.filter(p => p.tier === 'featured').map(feat).join('') + `<h4>${ui('more')}</h4>` + D.projects.filter(p => p.tier !== 'featured').map(more).join(''));
+const projects = () => sec('projects', D.projects.filter(p => p.tier === 'featured').map(feat).join('') + `<h3 class="sh">${ui('more')}</h3>` + D.projects.filter(p => p.tier !== 'featured').map(more).join(''));
 
 const LBL = {madrid: [-14, 34, 'end'], lublin: [14, -14, 'start'], wellington: [-16, -16, 'end']};
 const mapSvg = () => {
@@ -47,13 +47,14 @@ const watch = () => {
   io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && hud(e.target.dataset.place)), {rootMargin: '-45% 0px -50% 0px'});
   document.querySelectorAll('[data-place]').forEach(el => io.observe(el));
 };
+let stopMap = () => {};
 const initMap = () => {
-  window.ScrollTrigger?.getAll().forEach(k => k.kill());
+  stopMap();
   const svg = $('#journey .map svg'); if (!svg) return;
   const path = svg.querySelector('#rp'), mk = svg.querySelector('#mk'), lis = [...document.querySelectorAll('#journey .route li')];
   const len = path.getTotalLength(), ls = [...svg.querySelectorAll('.lgs path')].map(p => p.getTotalLength());
-  const tot = ls.reduce((a, b) => a + b, 0);
-  const cum = ls.reduce((a, l) => [...a, a[a.length - 1] + l / tot], [0]);
+  const tot = ls.reduce((x, y) => x + y, 0);
+  const cum = ls.reduce((x, l) => [...x, x[x.length - 1] + l / tot], [0]);
   path.style.strokeDasharray = len;
   const set = p => {
     path.style.strokeDashoffset = len * (1 - p);
@@ -61,17 +62,31 @@ const initMap = () => {
     lis.forEach((li, i) => li.classList.toggle('on', p >= cum[i] - .001));
     hud(D.journey[cum.map(c => p >= c - .001).lastIndexOf(true)].place);
   };
-  if (reduce || !window.ScrollTrigger) return set(1);
-  gsap.registerPlugin(ScrollTrigger);
+  if (reduce) return set(1);
   set(0);
-  if (matchMedia('(min-width: 900px)').matches) ScrollTrigger.create({trigger: '#journey .jwrap', start: 'top 55%', end: 'bottom 70%', onUpdate: s => set(s.progress)});
-  else { const o = {p: 0}; gsap.to(o, {p: 1, duration: 2.4, ease: 'power1.inOut', onUpdate: () => set(o.p), scrollTrigger: {trigger: '#journey .map', start: 'top 80%', once: true}}); }
+  let raf = 0;
+  if (matchMedia('(min-width: 900px)').matches) {
+    const wrap = $('#journey .jwrap');
+    const upd = () => { raf = 0; const r = wrap.getBoundingClientRect(); set(Math.min(1, Math.max(0, (innerHeight * .55 - r.top) / Math.max(1, r.height - innerHeight * .15)))); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    addEventListener('scroll', on, {passive: true}); addEventListener('resize', on); upd();
+    stopMap = () => { removeEventListener('scroll', on); removeEventListener('resize', on); cancelAnimationFrame(raf); };
+  } else {
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      const t0 = performance.now();
+      const step = t => { const k = Math.min(1, (t - t0) / 2400); set(.5 - Math.cos(Math.PI * k) / 2); if (k < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    }, {rootMargin: '0px 0px -20% 0px'});
+    io.observe($('#journey .map'));
+    stopMap = () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }
 };
 const journey = () => sec('journey', `<div class="jwrap">${mapSvg()}<ol class="route">${D.journey.map(n => {
   const r = [...D.education, ...D.experience].find(x => x.id === n.ref);
   return `<li>${where(n.place)}<strong>${tx(r.programme || r.role)}</strong>${esc(r.institution || r.org)}${r.gpa?.show ? `<em class="gpa">${r.gpa.value}/${r.gpa.scale}</em>` : ''}</li>`;
 }).join('')}</ol></div><p class="note">${ui('gpaNote')}</p>
-<h4>${ui('languages')}</h4><ul class="tags">${D.languages.map(l => `<li>${tx(l.name)} ${esc(l.level)}</li>`).join('')}</ul>`);
+<h3 class="sh">${ui('languages')}</h3><ul class="tags">${D.languages.map(l => `<li>${tx(l.name)} ${esc(l.level)}</li>`).join('')}</ul>`);
 
 const skills = () => sec('skills', `<div class="skills">${D.skills.map(g => `<div class="card"><h3>${tx(g.group)}</h3>${tags(g.items)}</div>`).join('')}</div>`);
 const contact = () => sec('contact', `<p>${ui('contactLead')}</p><p class="actions"><a class="btn primary" href="mailto:${esc(D.meta.links.email)}">${esc(D.meta.links.email)}</a><a class="btn" href="${esc(D.meta.links.linkedin)}" rel="noopener">LinkedIn</a><a class="btn" href="${esc(D.meta.links.github)}" rel="noopener">GitHub</a></p>`);
