@@ -82,7 +82,7 @@ const initMap = () => {
     stopMap = () => { io.disconnect(); cancelAnimationFrame(raf); };
   }
 };
-const journey = () => sec('journey', `<div class="jwrap">${mapSvg()}<ol class="route">${D.journey.map(n => {
+const journey = () => sec('journey', `<div class="jwrap">${mapSvg()}<ol class="route">${D.journey.filter(n => n.ref).map(n => {
   const r = [...D.education, ...D.experience].find(x => x.id === n.ref);
   return `<li>${where(n.place)}<strong>${tx(r.programme || r.role)}</strong>${esc(r.institution || r.org)}${r.gpa?.show ? `<em class="gpa">${r.gpa.value}/${r.gpa.scale}</em>` : ''}</li>`;
 }).join('')}</ol></div><p class="note">${ui('gpaNote')}</p>
