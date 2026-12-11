@@ -1,7 +1,7 @@
 @font-face{font-family:"Figtree";font-weight:300 900;font-style:normal;font-display:swap;src:url(../assets/fonts/Figtree-wght.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-weight:700;font-style:normal;font-display:swap;src:url(../assets/fonts/SourceSerif4-700.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:400;font-style:normal;font-display:swap;src:url(../assets/fonts/JetBrainsMono-400.woff2) format("woff2")}
-:root{--bg:#0c1524;--panel:#111e33;--line:#243752;--text:#dfe6f0;--muted:#9aa9bf;--accent:#f2b04c;--rail:18px;--accent-ink:#1a1204;--accent-soft:rgba(242,176,76,.35);--glass:rgba(12,21,36,.94);--grid:rgba(150,180,220,.045);--land:rgba(150,180,220,.1);
+:root{--bg:#0c1524;--panel:#111e33;--line:#243752;--text:#dfe6f0;--muted:#9aa9bf;--accent:#f2b04c;--rail:18px;--accent-ink:#1a1204;--accent-soft:rgba(242,176,76,.35);--glass:rgba(12,21,36,.94);--grid:rgba(150,180,220,.045);--land:rgba(150,180,220,.1);--accent-glow:rgba(242,176,76,.1);--shadow:rgba(0,0,0,.6);
 --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -95,5 +95,31 @@ body{overflow-x:clip}
 @media (min-width:1500px){.hud .coord{display:inline}}
 @media (max-width:699px){.top{flex-wrap:wrap;gap:8px 12px}.tools{margin-left:auto}#nav{order:3;flex:1 0 100%}html{scroll-padding-top:104px}}
 #journey{padding-top:40px}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:7;pointer-events:none}
+.top{transition:box-shadow .3s ease}.top.scrolled{box-shadow:0 8px 24px -14px var(--shadow)}
+main::after{content:"";position:absolute;left:var(--rail);top:0;bottom:0;width:1px;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0))}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:rise .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 90ms)}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}}
+details[open]>:not(summary){animation:fade .35s ease}
+button,.btn{position:relative;overflow:hidden;transition:transform .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,filter .2s ease}
+.btn.primary:hover{box-shadow:0 10px 26px -12px var(--accent)}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:color-mix(in srgb,var(--accent) 24%,transparent);transform:scale(0);animation:rip .6s ease-out forwards}
+.btn.primary .rip{background:color-mix(in srgb,var(--accent-ink) 22%,transparent)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.card{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.card>*{position:relative}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),var(--accent-glow),transparent 65%);opacity:0;transition:opacity .3s ease}
+#nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+#nav a{position:relative}#nav a[aria-current]::after{transform:scaleX(1)}
+.shots a{display:block;overflow:hidden;border-radius:4px}.shots img{transition:transform .5s ease}
+.tags li{transition:border-color .2s ease,color .2s ease}
+@media (hover:hover){
+.card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--accent-soft),0 16px 32px -20px var(--shadow)}
+.card:hover::before{opacity:1}
+#nav a:hover::after{transform:scaleX(1)}
+.shots a:hover img{transform:scale(1.03)}
+.tags li:hover{border-color:var(--accent-soft);color:var(--text)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px calc(32px + env(safe-area-inset-bottom,0px))}
 @media (min-width:700px){:root{--rail:26px}.top{padding-inline:28px}}

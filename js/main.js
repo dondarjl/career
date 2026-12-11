@@ -99,8 +99,38 @@ const spy = () => {
 };
 const reveal = () => {
   if (reduce) return;
-  ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.classList.add('in'); ro.unobserve(el); const done = ev => { if (ev.target !== el) return; el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; el.removeEventListener('transitionend', done); }; el.addEventListener('transitionend', done); } }), {rootMargin: '0px 0px -8% 0px'});
   document.querySelectorAll('.card').forEach((c, i) => { c.classList.add('rv'); c.style.transitionDelay = (i % 3) * 70 + 'ms'; ro.observe(c); });
+};
+const heroIn = () => {
+  if (reduce) return;
+  document.querySelectorAll('#hero > :not(.field)').forEach((el, i) => { el.classList.add('rise'); el.style.setProperty('--i', i); });
+};
+const fxInit = () => {
+  const bar = document.createElement('div'); bar.className = 'prog'; bar.setAttribute('aria-hidden', 'true'); document.body.prepend(bar);
+  const top = $('.top'), main = $('main'); let raf = 0;
+  const upd = () => {
+    raf = 0; const h = document.documentElement.scrollHeight - innerHeight, p = h > 0 ? Math.min(1, scrollY / h) : 0;
+    bar.style.transform = `scaleX(${p})`; main.style.setProperty('--p', p); top.classList.toggle('scrolled', scrollY > 8);
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, {passive: true}); addEventListener('resize', upd); upd();
+  if (reduce) return;
+  const app = $('#app');
+  if (matchMedia('(hover: hover)').matches) {
+    app.addEventListener('pointermove', e => {
+      const c = e.target.closest('.card');
+      if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }
+      const b = e.target.closest('.btn.primary');
+      if (b) { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) / r.width * 8}px, ${(e.clientY - r.top - r.height / 2) / r.height * 6}px)`; }
+    });
+    app.addEventListener('pointerout', e => { const b = e.target.closest('.btn.primary'); if (b && !b.contains(e.relatedTarget)) b.style.transform = ''; });
+  }
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.btn, button'); if (!b) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, s = document.createElement('span');
+    s.className = 'rip'; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    b.appendChild(s); s.addEventListener('animationend', () => s.remove());
+  });
 };
 const render = () => {
   document.documentElement.lang = lang;
@@ -110,7 +140,7 @@ const render = () => {
   $('#app').innerHTML = [hero(), experience(), projects(), journey(), skills(), contact()].join('');
   $('.br').textContent = t(D.meta.role); document.title = t(D.meta.title); $('meta[name=description]').content = t(D.meta.description);
   stopField(); stopField = window.initField && !reduce && innerWidth >= 700 ? window.initField($('#hero')) : () => {};
-  initMap(); watch(); spy(); if (first) reveal(); first = false; hud(D.experience[0].placeId);
+  initMap(); watch(); spy(); if (first) { reveal(); heroIn(); } first = false; hud(D.experience[0].placeId);
   $('#foot').textContent = `${t(D.ui.updated)}: ${D.meta.updated}`;
 };
 const pick = () => {
@@ -118,8 +148,12 @@ const pick = () => {
   return [new URLSearchParams(location.search).get('lang'), s, (navigator.language || '').slice(0, 2)].find(x => x === 'en' || x === 'es') || 'en';
 };
 fetch('data/content.json').then(r => r.json()).then(d => {
-  D = d; lang = pick(); render();
-  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch {} render(); });
+  D = d; lang = pick(); render(); fxInit();
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch {}
+    const app = $('#app');
+    if (reduce || !app.animate) return render();
+    app.animate({opacity: [1, 0]}, {duration: 120, fill: 'forwards'}).finished.then(() => { render(); app.getAnimations().forEach(a => a.cancel()); app.animate({opacity: [0, 1]}, {duration: 220}); });
+  });
   if (location.hash) $(location.hash)?.scrollIntoView();
 }).catch(() => { $('#app').innerHTML = '<p class="err">Content could not be loaded. If you opened index.html directly, serve the folder with: python -m http.server</p>'; });
 })();
