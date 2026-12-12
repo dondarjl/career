@@ -7,9 +7,9 @@ const ui = k => esc(t(D.ui[k]));
 const tx = v => esc(t(v));
 const coords = ([a, o]) => `${Math.abs(a).toFixed(1)}°${a >= 0 ? 'N' : 'S'} ${Math.abs(o).toFixed(1)}°${o >= 0 ? 'E' : 'W'}`;
 const where = id => { const p = D.places.find(x => x.id === id); return p ? `<span class="coord">${esc(p.name)} ${coords(p.coords)}</span>` : ''; };
-const date = s => new Date(s + '-01T00:00:00Z').toLocaleDateString(lang, {month: 'short', year: 'numeric', timeZone: 'UTC'});
+const date = s => s === 'present' ? ui('present') : /^\d{4}$/.test(s) ? s : new Date(s + '-01T00:00:00Z').toLocaleDateString(lang, {month: 'short', year: 'numeric', timeZone: 'UTC'});
 const period = e => !e.start ? ui('duringExchange') : e.end ? `${date(e.start)} – ${date(e.end)}` : `${ui('from')} ${date(e.start)}`;
-const tags = a => a ? `<ul class="tags">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+const tags = a => a ? `<ul class="tags">${a.map(x => `<li>${tx(x)}</li>`).join('')}</ul>` : '';
 const links = a => a ? `<ul class="links">${a.map(l => `<li><a href="${esc(l.url)}" rel="noopener">${tx(l.label)}</a></li>`).join('')}</ul>` : '';
 const sec = (id, body) => `<section id="${id}"><h2>${ui('nav.' + id)}</h2>${body}</section>`;
 
@@ -17,11 +17,11 @@ const hero = () => `<section id="hero"><h1>${esc(D.meta.name)}</h1>${D.hero.intr
 <p class="actions"><a class="btn primary" href="${esc(D.meta.cv[lang])}" download>${ui('downloadCv')}</a><a class="btn" href="mailto:${esc(D.meta.links.email)}">Email</a><a class="btn" href="${esc(D.meta.links.linkedin)}" rel="noopener">LinkedIn</a><a class="btn" href="${esc(D.meta.links.github)}" rel="noopener">GitHub</a></p></section>`;
 
 const shots = g => `<div class="shots">${g.map(i => `<figure><a href="${esc(i.src)}" target="_blank" rel="noopener"><img src="${esc(i.src)}" alt="${tx(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy"></a><figcaption>${tx(i.caption)}</figcaption></figure>`).join('')}</div>`;
-const exp = e => `<article class="card" data-place="${e.placeId}"><h3>${tx(e.role)} <span class="at">${esc(e.org)}</span></h3><p class="meta"><span>${period(e)}</span>${where(e.placeId)}</p>
+const exp = e => `<article class="card"><h3>${tx(e.role)} <span class="at">${tx(e.org)}</span></h3><p class="meta"><span>${period(e)}</span>${where(e.placeId)}</p>
 ${e.summary ? `<p>${tx(e.summary)}</p>` : ''}${e.highlights ? `<details><summary>${ui('details')}</summary><ul>${e.highlights.map(h => `<li>${tx(h)}</li>`).join('')}</ul></details>` : ''}${e.gallery ? shots(e.gallery) : ''}${tags(e.tech)}</article>`;
-const experience = () => sec('experience', D.experience.filter(e => e.kind !== 'non-professional').map(exp).join('') + `<h3 class="sh">${ui('nonPro')}</h3>` + D.experience.filter(e => e.kind === 'non-professional').map(exp).join(''));
+const experience = () => sec('experience', D.experience.filter(e => e.kind !== 'non-professional').map(exp).join('') + `<details class="beyond"><summary>${ui('nonPro')}</summary>` + D.experience.filter(e => e.kind === 'non-professional').map(exp).join('') + '</details>');
 
-const feat = p => `<article class="card feat" data-place="${p.placeId}"><h3>${tx(p.title)}</h3><p class="meta">${where(p.placeId)}</p><p class="hook">${tx(p.hook)}</p>
+const feat = p => `<article class="card feat"><h3>${tx(p.title)}</h3><p class="meta">${where(p.placeId)}</p><p class="hook">${tx(p.hook)}</p>
 <details><summary>${ui('details')}</summary><dl>${['approach', 'result', 'caveat'].map(k => p[k] ? `<dt>${ui(k)}</dt><dd>${tx(p[k])}</dd>` : '').join('')}</dl></details>${tags(p.tech)}${links(p.links)}</article>`;
 const more = p => `<article class="card"><h3>${tx(p.title)}</h3><p>${tx(p.hook)}</p>${tags(p.tech)}${links(p.links)}</article>`;
 const projects = () => sec('projects', D.projects.filter(p => p.tier === 'featured').map(feat).join('') + `<h3 class="sh">${ui('more')}</h3>` + D.projects.filter(p => p.tier !== 'featured').map(more).join(''));
@@ -39,14 +39,7 @@ const mapSvg = () => {
   const lg = pts.slice(1).map((b, i) => `<path d="M${pts[i]} ${legs[i]}"/>`).join('');
   return `<figure class="map"><svg viewBox="0 0 800 400" role="img" aria-label="${ui('mapLabel')}"><path class="land" d="${window.LAND || ''}"/><g class="grid">${g}</g><g class="lgs" visibility="hidden">${lg}</g><path class="guide" d="${all}"/><path id="rp" d="${all}"/>${nodes}<circle id="mk" r="11" cx="${pts[0][0]}" cy="${pts[0][1]}"/></svg></figure>`;
 };
-const hud = id => { const p = D.places.find(x => x.id === id); if (p) $('#hud').innerHTML = `<span class="dot"></span>${esc(p.name)} <span class="coord">${coords(p.coords)}</span>`; };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let io;
-const watch = () => {
-  io?.disconnect();
-  io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && hud(e.target.dataset.place)), {rootMargin: '-45% 0px -50% 0px'});
-  document.querySelectorAll('[data-place]').forEach(el => io.observe(el));
-};
 let stopMap = () => {};
 const initMap = () => {
   stopMap();
@@ -60,7 +53,6 @@ const initMap = () => {
     path.style.strokeDashoffset = len * (1 - p);
     const pt = path.getPointAtLength(len * p); mk.setAttribute('cx', pt.x); mk.setAttribute('cy', pt.y);
     lis.forEach((li, i) => li.classList.toggle('on', p >= cum[i] - .001));
-    hud(D.journey[cum.map(c => p >= c - .001).lastIndexOf(true)].place);
   };
   if (reduce) return set(1);
   set(0);
@@ -140,7 +132,7 @@ const render = () => {
   $('#app').innerHTML = [hero(), experience(), projects(), journey(), skills(), contact()].join('');
   $('.br').textContent = t(D.meta.role); document.title = t(D.meta.title); $('meta[name=description]').content = t(D.meta.description);
   stopField(); stopField = window.initField && !reduce && innerWidth >= 700 ? window.initField($('#hero')) : () => {};
-  initMap(); watch(); spy(); if (first) { reveal(); heroIn(); } first = false; hud(D.experience[0].placeId);
+  initMap(); spy(); if (first) { reveal(); heroIn(); } first = false;
   $('#foot').textContent = `${t(D.ui.updated)}: ${D.meta.updated}`;
 };
 const pick = () => {

@@ -12,8 +12,8 @@
    "es": "assets/cv/CV_ES.pdf"
   },
   "role": {
-   "en": "Data and AI",
-   "es": "Datos e IA"
+   "en": "ML and Data Engineering",
+   "es": "ML e Ingeniería de Datos"
   },
   "title": {
    "en": "Javier López Dondarza, Data and AI",
@@ -101,13 +101,18 @@
     {
      "en": "Automated the monthly P&L reconciliation for VBR (Vendor Branded Resale) and documented the business logic.",
      "es": "Automaticé la conciliación mensual del P&L de VBR (Vendor Branded Resale) y documenté la lógica de negocio."
+    },
+    {
+     "en": "Implementation and advanced use of axet-code (NTT DATA’s generative AI tool) to speed up project builds and optimize delivery times.",
+     "es": "Implementación y uso avanzado de axet-code (herramienta de IA generativa de NTT DATA) para acelerar la construcción de proyectos optimizando los tiempos de entrega."
     }
    ],
    "tech": [
     "Python",
     "Flask",
     "SAP",
-    "Salesforce"
+    "Salesforce",
+    "axet-code"
    ],
    "gallery": [
     {
@@ -150,8 +155,55 @@
    "end": "2025-10",
    "kind": "professional",
    "summary": {
-    "en": "Built ETL pipelines, predictive churn models and cohort analysis for multidisciplinary teams.",
-    "es": "Desarrollé pipelines ETL, modelos predictivos de churn y análisis por cohortes para equipos multidisciplinares."
+    "en": "Analytics for user engagement and retention: predictive models, ETL pipelines and cohort analysis, working with multidisciplinary teams.",
+    "es": "Analítica de engagement y retención de usuarios: modelos predictivos, pipelines ETL y análisis por cohortes, en colaboración con equipos multidisciplinares."
+   },
+   "highlights": [
+    {
+     "en": "Predictive models to estimate user engagement and retention, using Python and machine learning techniques such as PCA and factor analysis.",
+     "es": "Modelos predictivos para estimar el engagement y la retención de usuarios, con Python y técnicas de Machine Learning como PCA y análisis factorial."
+    },
+    {
+     "en": "Built and optimized ETL pipelines to clean and integrate heterogeneous data.",
+     "es": "Construcción y optimización de pipelines ETL para la limpieza e integración de datos heterogéneos."
+    },
+    {
+     "en": "Churn and cohort-metrics analysis to support data-driven decisions.",
+     "es": "Análisis de churn y de métricas por cohortes para apoyar la toma de decisiones basada en datos."
+    },
+    {
+     "en": "Worked with multidisciplinary teams to deliver actionable insights.",
+     "es": "Colaboración con equipos multidisciplinares para la entrega de insights accionables."
+    }
+   ],
+   "tech": [
+    "Python",
+    "pandas",
+    "matplotlib",
+    "AWS",
+    "PCA",
+    {
+     "en": "Factor analysis",
+     "es": "Análisis factorial"
+    }
+   ]
+  },
+  {
+   "id": "tutor",
+   "org": {
+    "en": "Self-employed",
+    "es": "Autónomo"
+   },
+   "role": {
+    "en": "Private Academic Tutor",
+    "es": "Profesor particular"
+   },
+   "start": "2023",
+   "end": "present",
+   "kind": "non-professional",
+   "summary": {
+    "en": "Tutoring students from secondary school to university entrance exam level in Mathematics and Physics.",
+    "es": "Clases a estudiantes desde secundaria hasta el nivel de las pruebas de acceso a la universidad en Matemáticas y Física."
    }
   },
   {
@@ -166,6 +218,21 @@
    "summary": {
     "en": "Formal and informal events with very different audiences, while on exchange.",
     "es": "Eventos formales e informales con públicos muy distintos, durante el intercambio."
+   }
+  },
+  {
+   "id": "puy-du-fou",
+   "org": "Puy du Fou España",
+   "role": {
+    "en": "Hospitality Staff",
+    "es": "Personal de hostelería"
+   },
+   "start": "2023",
+   "end": "2025",
+   "kind": "non-professional",
+   "summary": {
+    "en": "Customer-facing role in a fast-paced, high-demand environment, requiring teamwork, adaptability and effective communication.",
+    "es": "Atención directa al cliente en un entorno dinámico y de alta demanda, que exigía trabajo en equipo, adaptabilidad y comunicación efectiva."
    }
   }
  ],
@@ -362,6 +429,11 @@
    "programme": {
     "en": "Exchange, Data Science",
     "es": "Intercambio, Data Science"
+   },
+   "gpa": {
+    "value": 9,
+    "scale": 10,
+    "show": true
    }
   }
  ],
@@ -472,7 +544,7 @@
   },
   "nav.skills": {
    "en": "Skills",
-   "es": "Skills"
+   "es": "Habilidades"
   },
   "nav.contact": {
    "en": "Contact",
@@ -515,8 +587,8 @@
    "es": "Durante el intercambio"
   },
   "gpaNote": {
-   "en": "Grades on the Spanish scale, out of 10.",
-   "es": "Notas en escala española, sobre 10."
+   "en": "Grades out of 10.",
+   "es": "Notas sobre 10."
   },
   "languages": {
    "en": "Languages",
@@ -533,6 +605,10 @@
   "mapLabel": {
    "en": "Route: Madrid, Lublin, Wellington, Madrid",
    "es": "Ruta: Madrid, Lublin, Wellington, Madrid"
+  },
+  "present": {
+   "en": "Present",
+   "es": "Actualidad"
   }
  }
 }
