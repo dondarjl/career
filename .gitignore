@@ -1,0 +1,8 @@
+# Versiones privadas del CV (con teléfono) y documentos de trabajo: nunca se suben
+private/
+*.docx
+# Solo estos dos PDF pueden publicarse
+assets/cv/*
+!assets/cv/Javier_Lopez_Dondarza_CV_EN.pdf
+!assets/cv/Javier_Lopez_Dondarza_CV_ES.pdf
+!assets/cv/.gitkeep

@@ -22,7 +22,7 @@ ${e.summary ? `<p>${tx(e.summary)}</p>` : ''}${e.highlights ? `<details><summary
 const experience = () => sec('experience', D.experience.filter(e => e.kind !== 'non-professional').map(exp).join('') + `<details class="beyond"><summary>${ui('nonPro')}</summary>` + D.experience.filter(e => e.kind === 'non-professional').map(exp).join('') + '</details>');
 
 const feat = p => `<article class="card feat"><h3>${tx(p.title)}</h3><p class="meta">${where(p.placeId)}</p><p class="hook">${tx(p.hook)}</p>
-<details><summary>${ui('details')}</summary><dl>${['approach', 'result', 'caveat'].map(k => p[k] ? `<dt>${ui(k)}</dt><dd>${tx(p[k])}</dd>` : '').join('')}</dl></details>${tags(p.tech)}${links(p.links)}</article>`;
+${p.result ? `<dl class="vis"><dt>${ui('result')}</dt><dd>${tx(p.result)}</dd></dl>` : ''}${p.approach || p.caveat ? `<details><summary>${ui('details')}</summary><dl>${['approach', 'caveat'].map(k => p[k] ? `<dt>${ui(k)}</dt><dd>${tx(p[k])}</dd>` : '').join('')}</dl></details>` : ''}${tags(p.tech)}${links(p.links)}</article>`;
 const more = p => `<article class="card"><h3>${tx(p.title)}</h3><p>${tx(p.hook)}</p>${tags(p.tech)}${links(p.links)}</article>`;
 const projects = () => sec('projects', D.projects.filter(p => p.tier === 'featured').map(feat).join('') + `<h3 class="sh">${ui('more')}</h3>` + D.projects.filter(p => p.tier !== 'featured').map(more).join(''));
 
@@ -100,7 +100,9 @@ const heroIn = () => {
 };
 const fxInit = () => {
   const bar = document.createElement('div'); bar.className = 'prog'; bar.setAttribute('aria-hidden', 'true'); document.body.prepend(bar);
-  const top = $('.top'), main = $('main'); let raf = 0;
+  const top = $('.top'), main = $('main'); let raf = 0, was = [];
+  addEventListener('beforeprint', () => { was = [...document.querySelectorAll('details')].filter(d => !d.open); was.forEach(d => { d.open = true; }); });
+  addEventListener('afterprint', () => { was.forEach(d => { d.open = false; }); was = []; });
   const upd = () => {
     raf = 0; const h = document.documentElement.scrollHeight - innerHeight, p = h > 0 ? Math.min(1, scrollY / h) : 0;
     bar.style.transform = `scaleX(${p})`; main.style.setProperty('--p', p); top.classList.toggle('scrolled', scrollY > 8);
@@ -146,6 +148,6 @@ fetch('data/content.json').then(r => r.json()).then(d => {
     if (reduce || !app.animate) return render();
     app.animate({opacity: [1, 0]}, {duration: 120, fill: 'forwards'}).finished.then(() => { render(); app.getAnimations().forEach(a => a.cancel()); app.animate({opacity: [0, 1]}, {duration: 220}); });
   });
-  if (location.hash) $(location.hash)?.scrollIntoView();
+  if (location.hash) { try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); } catch {} }
 }).catch(() => { $('#app').innerHTML = '<p class="err">Content could not be loaded. If you opened index.html directly, serve the folder with: python -m http.server</p>'; });
 })();

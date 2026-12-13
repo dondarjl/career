@@ -20,7 +20,7 @@ Después, abrir http://localhost:8000 (no sirve abrir `index.html` con doble cli
 ## Actualizar en cada hito
 
 1. Editar `data/content.json` y `meta.updated`.
-2. Reemplazar `assets/cv/CV_EN.pdf` y `CV_ES.pdf` (versiones públicas, sin teléfono).
+2. Reemplazar `assets/cv/Javier_Lopez_Dondarza_CV_EN.pdf` y `..._ES.pdf` (versiones públicas, sin teléfono). El `.gitignore` bloquea cualquier otro PDF o `.docx`.
 3. Si cambia el puesto actual: revisar los datos estructurados de `index.html` y regenerar `og.jpg` si procede.
 4. `git add .`, `git commit`, `git push`.
 
@@ -28,3 +28,8 @@ Después, abrir http://localhost:8000 (no sirve abrir `index.html` con doble cli
 
 - Fuentes Source Serif 4, JetBrains Mono y Figtree: licencia SIL Open Font License 1.1 (textos en `assets/fonts/LICENSE-*.txt`).
 - Costas del mapa: Natural Earth (dominio público), a través del paquete `world-atlas`.
+
+## Comprobaciones y commits
+
+- `python scripts/check_content.py` valida `content.json` (JSON correcto, EN/ES completos, claves de interfaz, imágenes). GitHub Actions lo ejecuta en cada push (`.github/workflows/check.yml`).
+- Mensajes de commit: `feat:` funcionalidad nueva, `fix:` corrección, `content:` cambios en textos o datos, `docs:` documentación, `chore:` mantenimiento.

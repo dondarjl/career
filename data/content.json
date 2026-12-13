@@ -8,8 +8,8 @@
    "email": "javierlopezdondarza1@gmail.com"
   },
   "cv": {
-   "en": "assets/cv/CV_EN.pdf",
-   "es": "assets/cv/CV_ES.pdf"
+   "en": "assets/cv/Javier_Lopez_Dondarza_CV_EN.pdf",
+   "es": "assets/cv/Javier_Lopez_Dondarza_CV_ES.pdf"
   },
   "role": {
    "en": "Profile",
@@ -544,7 +544,7 @@
   },
   "nav.skills": {
    "en": "Skills",
-   "es": "Habilidades"
+   "es": "Skills"
   },
   "nav.contact": {
    "en": "Contact",
