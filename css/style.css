@@ -119,11 +119,18 @@ button,.btn{position:relative;overflow:hidden;transition:transform .2s ease,bord
 .tags li:hover{border-color:var(--accent-soft);color:var(--text)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .beyond{margin:22px 0 0}
-.beyond>summary{font:600 1rem var(--sans);color:var(--muted);padding:6px 0}
+.beyond>summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;padding:12px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font:600 1rem var(--sans);transition:border-color .2s ease}
+.beyond>summary::-webkit-details-marker{display:none}
+.beyond>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s ease}
+.beyond[open]>summary::after{transform:rotate(-135deg)}
+.beyond>summary .cnt{color:var(--muted);font-weight:400;font-size:.9rem}
+.beyond>summary:hover{border-color:var(--accent-soft)}
 .beyond[open]>summary{margin-bottom:12px}
 .vis{margin:8px 0 0}
 .vis dt{margin-top:8px}
 .vis dd{color:var(--text)}
+.shots{align-items:start}
+.shots figure.tall{max-width:230px}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px calc(32px + env(safe-area-inset-bottom,0px))}
 @media (min-width:700px){:root{--rail:26px}.top{padding-inline:28px}}
 @media print{

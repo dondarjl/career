@@ -16,8 +16,8 @@
    "es": "Perfil"
   },
   "title": {
-   "en": "Javier López Dondarza, Data and AI",
-   "es": "Javier López Dondarza, Datos e IA"
+   "en": "Javier López Dondarza | Data Science and Engineering Student | ML · Data · AI · Software Development",
+   "es": "Javier López Dondarza | Estudiante de Ciencia e Ingeniería de Datos | ML · Datos · IA · Desarrollo de Software"
   },
   "description": {
    "en": "Data Science and Engineering student. AI Intern at SATEC, previously NTT DATA New Zealand. Portfolio and CV.",
@@ -86,8 +86,8 @@
    "end": "2026-11",
    "kind": "professional",
    "summary": {
-    "en": "Finance team. Replaced manual monthly Excel reporting with Python pipelines over SAP and Salesforce data.",
-    "es": "Equipo de Finanzas. Sustituí el reporting mensual manual en Excel por pipelines en Python sobre datos de SAP y Salesforce."
+    "en": "Finance team. Built the tools to automate the monthly forecast report and the P&L reconciliation, replacing repetitive, error-prone manual work in Excel, estimated at many hours across several days.",
+    "es": "Equipo de Finanzas. Construí las herramientas para automatizar el informe mensual de forecast y la conciliación del P&L, sustituyendo un trabajo manual en Excel, repetitivo y propenso a errores humanos, estimado en muchas horas a lo largo de varios días."
    },
    "highlights": [
     {
@@ -275,6 +275,34 @@
     "PyTorch",
     "MegaDescriptor",
     "scikit-learn"
+   ],
+   "gallery": [
+    {
+     "src": "assets/img/chimp-reid-frodo.jpg",
+     "w": 520,
+     "h": 294,
+     "alt": {
+      "en": "Two photographs of a chimpanzee face: the query image on the left and the model's predicted match on the right, both identified as Frodo",
+      "es": "Dos fotografías de la cara de un chimpancé: la imagen de consulta a la izquierda y la coincidencia predicha por el modelo a la derecha, ambas identificadas como Frodo"
+     },
+     "caption": {
+      "en": "Example of a correct match: query image (left) and prediction (right), Frodo (d = 0.004).",
+      "es": "Ejemplo de coincidencia correcta: imagen de consulta (izquierda) y predicción (derecha), Frodo (d = 0.004)."
+     }
+    },
+    {
+     "src": "assets/img/chimp-reid-pia.jpg",
+     "w": 520,
+     "h": 294,
+     "alt": {
+      "en": "Two photographs of a chimpanzee face: the query image on the left and the model's predicted match on the right, both identified as Pia",
+      "es": "Dos fotografías de la cara de un chimpancé: la imagen de consulta a la izquierda y la coincidencia predicha por el modelo a la derecha, ambas identificadas como Pia"
+     },
+     "caption": {
+      "en": "Example of a correct match: query image (left) and prediction (right), Pia (d = 0.098).",
+      "es": "Ejemplo de coincidencia correcta: imagen de consulta (izquierda) y predicción (derecha), Pia (d = 0,098)."
+     }
+    }
    ]
   },
   {
@@ -311,6 +339,47 @@
     "Sentence-BERT",
     "HTML",
     "Supabase"
+   ],
+   "gallery": [
+    {
+     "src": "assets/img/conecta-ui.jpg",
+     "w": 880,
+     "h": 1600,
+     "alt": {
+      "en": "Screenshot of the Conecta app home screen with a weekly vibe selector and a new arrival card showing shared interests",
+      "es": "Captura de la pantalla de inicio de la app Conecta con un selector de plan semanal y una tarjeta de recién llegado con intereses en común"
+     },
+     "caption": {
+      "en": "Home screen of the Conecta app: weekly vibe selector and new arrivals who share your interests.",
+      "es": "Pantalla de inicio de la app Conecta: selector de plan semanal y recién llegados con intereses en común."
+     }
+    },
+    {
+     "src": "assets/img/conecta-award.jpg",
+     "w": 1210,
+     "h": 876,
+     "alt": {
+      "en": "Framed certificate reading VEC Auaha 2026, Second Place, Conecta",
+      "es": "Certificado enmarcado que dice VEC Auaha 2026, Second Place, Conecta"
+     },
+     "caption": {
+      "en": "Second place certificate, VEC Auaha 2026.",
+      "es": "Certificado de segundo puesto, VEC Auaha 2026."
+     }
+    },
+    {
+     "src": "assets/img/conecta-stand.jpg",
+     "w": 1100,
+     "h": 1467,
+     "alt": {
+      "en": "Two Conecta team members at a table with two laptops showing the app, QR code posters and the Conecta and VEC Auaha 2026 signs",
+      "es": "Dos miembros del equipo de Conecta en una mesa con dos portátiles que muestran la app, carteles con códigos QR y los rótulos de Conecta y VEC Auaha 2026"
+     },
+     "caption": {
+      "en": "At the Conecta stand during VEC Auaha 2026.",
+      "es": "En el stand de Conecta durante VEC Auaha 2026."
+     }
+    }
    ]
   },
   {
@@ -609,6 +678,10 @@
   "present": {
    "en": "Present",
    "es": "Actualidad"
+  },
+  "jobs": {
+   "en": "jobs",
+   "es": "trabajos"
   }
  }
 }
